@@ -1,0 +1,40 @@
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>candl-thumbnail-v1</title>
+    <style>
+      .image {border-radius: 5px; box-shadow: 10px 10px 20px black; width: 50%;}
+    </style>
+  </head>
+  <body>
+    <div style="display: flex;">
+      <div style="border: 2px solid black;"><a href="https://youtube-candl.github.io/index.html"><h2>candl - yt-tools</h2></a><br><a href="https://github.com/youtube-candl/">github-repo</a></div>
+      <div style="border: 2px solid black;">
+        <div style="border: 2px solid black; border-radius: 5px;">
+          <h1>candl - thumbnail picture</h1>
+          <p>url: https://www.youtube.com/watch?v=<input id="urlinput"></input><button onclick="candl()">Candl!!</button></p>
+          <p id="status">status: ??????</p>
+        </div>
+        <div id="thumbnail">??????</div>
+        <p id="thumbnail-url">??????</code>
+      </div>
+    </div>
+  </body>
+  <script>
+    function candl() {
+      const url = document.getElementById("urlinput").value;
+      const thumbnailPicture = document.getElementById("thumbnail");
+      const thumbnailUrl = document.getElementById("thumbnail-url");
+      const status = document.getElementById("status");
+      if (url === "") {
+        alert("The url field has not been filled in.");
+      } else {
+        status.textContent='status: Obtaining...';
+        const ytimgUrl = "https://i.ytimg.com/vi_webp/" + url + "/maxresdefault.webp"
+        thumbnailPicture.innerHTML='<img src="' + ytimgUrl + '" class="image"><br><a href="' + ytimgUrl + '" download="candl.webp">Download</a>';
+        thumbnailUrl.textContent=ytimgUrl;
+        status.textContent='status: Completed!!!'
+      }
+    }
+  </script>
+</html>
