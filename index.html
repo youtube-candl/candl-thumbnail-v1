@@ -19,6 +19,114 @@
         <p id="thumbnail-url">??????</code>
       </div>
     </div>
+    <!-- ▼ ここからコピーして </body> の直前に貼り付けてください ▼ -->
+<style>
+  /* 背景の暗いオーバーレイ */
+  #custom-popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* ポップアップ本体 */
+  #custom-popup-box {
+    background: #ffffff;
+    padding: 28px 24px;
+    border-radius: 10px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    font-family: sans-serif;
+  }
+
+  /* 右上の閉じるボタン（×） */
+  #custom-popup-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: #888;
+  }
+  #custom-popup-close:hover {
+    color: #333;
+  }
+
+  /* タイトルと本文 */
+  #custom-popup-box h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: #333;
+  }
+  #custom-popup-box p {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* リンクボタン */
+  .custom-popup-link {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #007bff;
+    color: #ffffff !important;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 15px;
+    transition: background 0.2s;
+  }
+  .custom-popup-link:hover {
+    background: #0056b3;
+  }
+</style>
+
+<div id="custom-popup-overlay">
+  <div id="custom-popup-box">
+    <button id="custom-popup-close" aria-label="閉じる">&times;</button>
+    <h2>お使いのバージョンはライセンスが切れました</h2>
+    <p>詳しく見る↓<br></p>
+    <!-- ↓ href="遷移先のURL" を変更してください -->
+    <a href="../ad/index.html" class="custom-popup-link">詳細を見る</a>
+  </div>
+</div>
+
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    const overlay = document.getElementById('custom-popup-overlay');
+    const closeBtn = document.getElementById('custom-popup-close');
+
+    // ページ読み込み時にポップアップを表示
+    overlay.style.display = 'flex';
+
+    // 「×」ボタンで閉じる
+    closeBtn.addEventListener('click', function () {
+      overlay.style.display = 'none';
+    });
+
+    // 背景の暗い部分をクリックしても閉じる
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) {
+        overlay.style.display = 'none';
+      }
+    });
+  });
+</script>
+<!-- ▲ ここまでコピー ▲ -->
+
   </body>
   <script>
     function candl() {
